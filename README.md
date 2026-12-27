@@ -10,14 +10,14 @@ Practical documentation of securing a fresh KVM server for self-hosted AI automa
 - Resources: 1 vCPU, 2 GB RAM (+ 2 GB SWAP), 30 GB NVMe
 
 ## Completed Steps
-- [ ] System update (`apt update && apt upgrade -y`)
-- [ ] Configured 2 GB SWAP file (`/swapfile`)
-- [ ] Created non-root sudo user (`devops`)
-- [ ] Configured Ed25519 SSH key authentication
-- [ ] Disabled root login and password auth in `/etc/ssh/sshd_config`
-- [ ] Enabled UFW firewall (`22/tcp`, `80/tcp`, `443/tcp`)
-- [ ] Installed Fail2Ban for SSH brute-force protection
-- [ ] Installed Docker Engine & Docker Compose
+- [x] System update (`apt update && apt upgrade -y`)
+- [x] Configured 2 GB SWAP file (`/swapfile`)
+- [x] Created non-root sudo user (`devops`)
+- [x] Configured Ed25519 SSH key authentication
+- [x] Disabled root login and password auth in `/etc/ssh/sshd_config`
+- [x] Enabled UFW firewall (`22/tcp`, `80/tcp`, `443/tcp`)
+- [x] Installed Fail2Ban for SSH brute-force protection
+- [x] Installed Docker Engine & Docker Compose
 
 ## Useful Checks
 ```bash
