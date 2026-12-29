@@ -1,11 +1,15 @@
+## ⚡ Операторы Bash («Клей»), потоки и спецсимволы
+
 | Команда | EN | RU | Пример |
 | :--- | :--- | :--- | :--- |
 | `>   >>   <` | Redirect stdout (overwrite / append) & stdin | Перенаправление стандартных потоков: `>` записывает вывод в файл (стирая старое), `>>` дописывает в конец файла, `<` подаёт содержимое файла на вход команде. | `ls -la > files.txt ; echo "done" >> files.txt ; wc -l < files.txt` |
 | `2>   2>&1   &>   /dev/null` | Redirect stderr, merge streams & black hole | Управление потоком ошибок: `2>` перенаправляет только ошибки, `2>&1` (или коротко `&>`) объединяет ошибки с обычным выводом, `/dev/null` — «чёрная дыра» для скрытия лишнего вывода. | `find / -name "*.conf" 2> /dev/null ; ./backup.sh > run.log 2>&1` |
 | `\|   tee` | Pipe & T-splitter (tee) | Конвейер `\|` передаёт вывод левой команды на вход правой; `tee` одновременно выводит результат на экран и сохраняет в файл (`tee -a` дописывает). | `docker ps \| grep awg ; sudo ufw status \| tee firewall.txt` |
 | `&&   \|\|   ;` | Logical AND, OR & Command Separator | Цепочки команд: `&&` выполнит вторую, только если первая успешна; `\|\|` — только если первая упала с ошибкой; `;` — выполнит строго по очереди независимо от ошибок. | `mkdir -p ~/practice && cd ~/practice ; cd ~/test \|\| mkdir ~/test` |
+| `&   nohup   bg / fg` | Background execution & job control | Управление фоновыми задачами: `&` запускает команду в фоне, `nohup` не даёт ей упасть при закрытии SSH, `jobs`/`bg`/`fg` показывают и возвращают задачи. | `nohup python3 bot.py > bot.log 2>&1 & ; jobs && fg %1` |
 | `~   .   ..   -` | Path shortcuts (home, current, parent, previous) | Сокращения путей: `~` — домашняя папка (`/home/devops`), `.` — текущая папка, `..` — на уровень выше, `cd -` — возврат в предыдущую папку. | `cd ~/practice && ./script.sh ; cd .. && cd -` |
 | `*   ?   {a,b}` | Wildcards (globbing) & brace expansion | Маски и генерация имён: `*` — любые символы, `?` — ровно один символ, `{...}` — быстрое создание списков файлов или папок. | `rm -i *.tmp ; mkdir -p lesson-{1..5}` |
+| `'...'   "..."   \   $(...)` | Quotes, escape & command substitution | Одинарные `'...'` передают текст буквально; двойные `"..."` раскрывают переменные `$USER` и подстановку `$(команда)`; `\` экранирует спецсимвол или переносит строку. | `echo "Host: $(hostname), User: $USER" ; echo 'Literal $USER'` |
 | `xargs` | Build and execute command lines from stdin | Превращает строки из конвейера `\|` в аргументы для следующей команды (незаменим в связке с `find` и `grep`). | `find . -name "*.log" \| xargs rm -f` |
 ## ⌨️ Горячие клавиши Shell, Терминала и редакторов
 
@@ -37,11 +41,3 @@
 | `ln -s` | Create Symbolic Link | Создаёт символическую ссылку (ярлык) на файл или директорию. | `ln -s /etc/nginx/sites-available/app /etc/nginx/sites-enabled/` |
 | `tree -L 2` | Display directory tree (depth limit) | Красиво выводит структуру папок в виде дерева (флаг `-L 2` ограничивает глубину до 2 уровней). | `tree -L 2 ~/practice` |
 | `stat / file` | File metadata & file type | `stat` показывает полные метаданные (права, inode, даты); `file` определяет реальный тип файла независимо от расширения. | `stat ~/.ssh/id_ed25519 ; file /bin/bash` |
-### `pwd`
-- **EN:** Print Working Directory
-- **RU:** Показать текущую директорию — выводит полный путь папки, в которой ты сейчас находишься.
-- **Пример:** `pwd  # /home/devops/practice`
-### `cd`
-- **EN:** Change Directory
-- **RU:** Сменить директорию (cd ~ домой, cd .. на уровень выше, cd - вернуться в прошлую папку).
-- **Пример:** `cd ~/practice && cd ..`
