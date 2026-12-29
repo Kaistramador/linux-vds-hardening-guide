@@ -137,16 +137,3 @@
 | `CREATE / ALTER / INDEX` | Schema & Index management (DDL) | Создание таблиц (`CREATE TABLE`), изменение колонок (`ALTER TABLE`) и ускорение поиска через индексы (`CREATE INDEX`). | `CREATE INDEX idx_orders_user_id ON orders(user_id);` |
 | `EXPLAIN ANALYZE` | Inspect real SQL execution plan | Показывает реальный план и время выполнения запроса — главный инструмент поиска медленных SQL-запросов. | `EXPLAIN ANALYZE SELECT * FROM orders WHERE user_id = 42;` |
 | `pg_dump / pg_restore` | Backup & Restore PostgreSQL database | `pg_dump` создаёт резервную копию БД; `pg_restore` восстанавливает из дампа (для `.sql` используют `psql < backup.sql`). | `pg_dump -U postgres -Fc app > app.dump ; pg_restore -U postgres -d app app.dump` |
-## ⚡ Операторы Bash («Клей»), потоки и спецсимволы
-
-| Команда | EN | RU | Пример |
-| :--- | :--- | :--- | :--- |
-| `>   >>   <` | Redirect stdout (overwrite / append) & stdin | Перенаправление стандартных потоков: `>` записывает вывод в файл (стирая старое), `>>` дописывает в конец файла, `<` подаёт содержимое файла на вход команде. | `ls -la > files.txt ; echo "done" >> files.txt ; wc -l < files.txt` |
-| `2>   2>&1   &>   /dev/null` | Redirect stderr, merge streams & black hole | Управление потоком ошибок: `2>` перенаправляет только ошибки, `2>&1` (или коротко `&>`) объединяет ошибки с обычным выводом, `/dev/null` — «чёрная дыра» для скрытия лишнего вывода. | `find / -name "*.conf" 2> /dev/null ; ./backup.sh > run.log 2>&1` |
-| `\|   tee` | Pipe & T-splitter (tee) | Конвейер `\|` передаёт вывод левой команды на вход правой; `tee` одновременно выводит результат на экран и сохраняет в файл (`tee -a` дописывает). | `docker ps \| grep awg ; sudo ufw status \| tee firewall.txt` |
-| `&&   \|\|   ;` | Logical AND, OR & Command Separator | Цепочки команд: `&&` выполнит вторую, только если первая успешна; `\|\|` — только если первая упала с ошибкой; `;` — выполнит строго по очереди независимо от ошибок. | `mkdir -p ~/practice && cd ~/practice ; cd ~/test \|\| mkdir ~/test` |
-| `&   nohup   bg / fg` | Background execution & job control | Управление фоновыми задачами: `&` запускает команду в фоне, `nohup` не даёт ей упасть при закрытии SSH, `jobs`/`bg`/`fg` показывают и возвращают задачи. | `nohup python3 bot.py > bot.log 2>&1 & ; jobs && fg %1` |
-| `~   .   ..   -` | Path shortcuts (home, current, parent, previous) | Сокращения путей: `~` — домашняя папка (`/home/devops`), `.` — текущая папка, `..` — на уровень выше, `cd -` — возврат в предыдущую папку. | `cd ~/practice && ./script.sh ; cd .. && cd -` |
-| `*   ?   {a,b}` | Wildcards (globbing) & brace expansion | Маски и генерация имён: `*` — любые символы, `?` — ровно один символ, `{...}` — быстрое создание списков файлов или папок. | `rm -i *.tmp ; mkdir -p lesson-{1..5}` |
-| `'...'   "..."   \   $(...)` | Quotes, escape & command substitution | Одинарные `'...'` передают текст буквально; двойные `"..."` раскрывают переменные `$USER` и подстановку `$(команда)`; `\` экранирует спецсимвол или переносит строку. | `echo "Host: $(hostname), User: $USER" ; echo 'Literal $USER'` |
-| `xargs` | Build and execute command lines from stdin | Превращает строки из конвейера `\|` в аргументы для следующей команды (незаменим в связке с `find` и `grep`). | `find . -name "*.log" \| xargs rm -f` |
